@@ -337,7 +337,13 @@ export function selectAssistantSources(
       'typescript',
       'storybook',
       'vitest',
-      'pinia'
+      'pinia',
+      'ai',
+      'openai',
+      'responses api',
+      'assistant',
+      'codex',
+      'claude'
     ])
   ) {
     add({ id: 'skills', label: 'Skills', href: '/#skills' })

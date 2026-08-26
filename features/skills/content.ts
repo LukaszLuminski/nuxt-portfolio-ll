@@ -4,10 +4,11 @@ export const skillsContent = {
   eyebrow: 'Expertise',
   title: 'What I work with',
   intro:
-    'My work centres on the Vue ecosystem, supported by strong web fundamentals, typed development, component documentation, state management, and focused testing.',
+    'My work centres on the Vue ecosystem, supported by strong web fundamentals, typed development, component documentation, state management, focused testing, and pragmatic AI-assisted workflows.',
   groups: {
     foundations: 'Frontend foundations',
     ecosystem: 'Vue ecosystem',
+    ai: 'AI-assisted workflow',
     quality: 'Component quality',
     delivery: 'Delivery habits'
   },
@@ -79,6 +80,30 @@ export const skillsContent = {
       description:
         'Predictable, typed state management for Vue applications, with stores designed around clear responsibilities and maintainable data flows.',
       highlights: ['Typed stores', 'Shared state', 'Composable patterns']
+    },
+    {
+      title: 'Claude Code',
+      group: 'ai',
+      icon: { type: 'image', src: '/images/skills/claude.svg' },
+      description:
+        'Agentic coding support in the terminal for exploring existing code, shaping implementation steps, editing files, and checking changes against the project.',
+      highlights: ['Codebase context', 'Terminal workflow', 'Iterative checks']
+    },
+    {
+      title: 'Codex',
+      group: 'ai',
+      icon: { type: 'image', src: '/images/skills/codex.svg' },
+      description:
+        'OpenAI coding agent used as a practical pair for scoped feature work, refactors, reviews, and test-backed changes while keeping engineering judgment in the loop.',
+      highlights: ['Feature work', 'Refactors', 'Test verification']
+    },
+    {
+      title: 'OpenAI API',
+      group: 'ai',
+      icon: { type: 'image', src: '/images/skills/openai-api.svg' },
+      description:
+        'Responses API integration for the portfolio assistant, using curated site data, server-side guardrails, validation, rate limiting, and source links.',
+      highlights: ['Responses API', 'Grounded answers', 'Server guardrails']
     },
     {
       title: 'Storybook',

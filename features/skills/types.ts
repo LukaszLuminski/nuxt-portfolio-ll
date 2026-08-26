@@ -1,6 +1,11 @@
 export type SkillIcon = { type: 'image'; src: string; displaySize?: 'large' }
 
-export type SkillGroup = 'foundations' | 'ecosystem' | 'quality' | 'delivery'
+export type SkillGroup =
+  | 'foundations'
+  | 'ecosystem'
+  | 'ai'
+  | 'quality'
+  | 'delivery'
 
 export interface Skill {
   title: string
