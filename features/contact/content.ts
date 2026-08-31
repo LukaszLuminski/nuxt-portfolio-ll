@@ -8,6 +8,8 @@ export const contactContent = {
   formLabel: 'Send a message',
   linksLabel: 'Elsewhere',
   submitLabel: 'Send message',
+  privacyNote: 'Your details will only be used to respond to your enquiry.',
+  privacyLinkLabel: 'Read the privacy policy',
   successMessage: 'Thanks, your message has been sent.',
   errorMessage:
     'Something went wrong. Please try again or use one of the links below.',

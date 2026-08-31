@@ -14,8 +14,10 @@ export function useTargetSectionNavigation() {
 
     await nextTick()
 
-     if (!(await scrollToSectionWhenAvailable(targetSection))) return;
+    if (!(await scrollToSectionWhenAvailable(targetSection))) {
+      return
+    }
 
-      clearTargetSection()
+    clearTargetSection()
   })
 }

@@ -137,6 +137,16 @@ async function submitContactForm() {
             />
           </label>
 
+          <p class="mt-4 text-sm leading-6 text-white/55">
+            {{ content.privacyNote }}
+            <NuxtLink
+              to="/privacy"
+              class="font-medium text-[#b8d3dc] underline decoration-[#b8d3dc]/35 underline-offset-4 transition hover:text-white"
+            >
+              {{ content.privacyLinkLabel }}.
+            </NuxtLink>
+          </p>
+
           <div
             class="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
           >

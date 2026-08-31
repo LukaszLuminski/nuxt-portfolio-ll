@@ -14,6 +14,7 @@ function scrollToTop() {
 
 <template>
   <footer
+    data-site-footer
     class="relative overflow-hidden border-t border-white/10 bg-[#05070c]"
   >
     <div
@@ -23,10 +24,20 @@ function scrollToTop() {
     <div
       class="container relative flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p class="text-sm leading-5 text-white/60 sm:whitespace-nowrap">
-        &copy; {{ currentYear }}. All rights reserved. Made with
-        <span class="text-red-400" aria-label="love">♥</span> by {{ name }}
-      </p>
+      <div
+        class="flex flex-col gap-2 text-sm leading-5 text-white/60 sm:flex-row sm:items-center sm:gap-4"
+      >
+        <p class="sm:whitespace-nowrap">
+          &copy; {{ currentYear }}. All rights reserved. Made with
+          <span class="text-red-400" aria-label="love">♥</span> by {{ name }}
+        </p>
+        <NuxtLink
+          to="/privacy"
+          class="w-fit font-medium text-[#b8d3dc] underline decoration-[#b8d3dc]/35 underline-offset-4 transition hover:text-white"
+        >
+          Privacy policy
+        </NuxtLink>
+      </div>
 
       <button
         type="button"

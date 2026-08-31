@@ -55,5 +55,7 @@ describe('portfolio content contracts', () => {
     expect(
       contactContent.links.every(({ href }) => href.startsWith('https://'))
     ).toBe(true)
+    expect(contactContent.privacyNote).toBeTruthy()
+    expect(contactContent.privacyLinkLabel).toBeTruthy()
   })
 })

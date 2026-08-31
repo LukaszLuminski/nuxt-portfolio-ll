@@ -12,6 +12,8 @@ export interface ContactContent {
   formLabel: string
   linksLabel: string
   submitLabel: string
+  privacyNote: string
+  privacyLinkLabel: string
   successMessage: string
   errorMessage: string
   links: readonly ContactLink[]

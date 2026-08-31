@@ -40,6 +40,7 @@ const route = useRoute()
 const isOpen = ref(false)
 const isSending = ref(false)
 const isAtPageTop = ref(route.path === '/')
+const footerOffset = ref(0)
 const draft = ref('')
 const messages = ref<ChatMessage[]>([])
 const trigger = ref<HTMLButtonElement>()
@@ -48,9 +49,26 @@ const closeButton = ref<HTMLButtonElement>()
 const input = ref<HTMLTextAreaElement>()
 const messageList = ref<HTMLElement>()
 let messageSequence = 0
+let footerElement: HTMLElement | null = null
+
+const triggerStyle = computed(() => ({
+  '--assistant-footer-offset': `${footerOffset.value}px`
+}))
 
 function updateTriggerMode() {
   isAtPageTop.value = route.path === '/' && window.scrollY <= 16
+
+  if (!footerElement) {
+    footerOffset.value = 0
+    return
+  }
+
+  const footerRect = footerElement.getBoundingClientRect()
+  footerOffset.value = Math.max(
+    0,
+    Math.min(window.innerHeight, footerRect.bottom) -
+      Math.max(0, footerRect.top)
+  )
 }
 
 function focusComposer(desktopOnly = false) {
@@ -277,6 +295,7 @@ function handleDialogKeydown(event: KeyboardEvent) {
 onMounted(async () => {
   restoreMessages()
   await nextTick()
+  footerElement = document.querySelector<HTMLElement>('[data-site-footer]')
   updateTriggerMode()
   window.addEventListener('scroll', updateTriggerMode, { passive: true })
   window.addEventListener('resize', updateTriggerMode, { passive: true })
@@ -292,6 +311,7 @@ watch(
 
 onBeforeUnmount(() => {
   document.body.style.overflow = ''
+  footerElement = null
   window.removeEventListener('scroll', updateTriggerMode)
   window.removeEventListener('resize', updateTriggerMode)
 })
@@ -302,8 +322,9 @@ onBeforeUnmount(() => {
     v-if="!isOpen"
     ref="trigger"
     type="button"
-    class="assistant-trigger group fixed bottom-4 right-0 z-[80] inline-flex h-12 items-center justify-start overflow-hidden rounded-l border border-r-0 border-sky-100/25 bg-[#081018]/95 px-[15px] text-sm font-semibold text-white shadow-[0_18px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-[width,background-color,border-color] duration-300 hover:border-sky-100/45 hover:bg-[#0b1722] sm:bottom-6 sm:right-6 sm:rounded sm:border"
+    class="assistant-trigger group fixed right-0 z-[80] inline-flex h-12 items-center justify-start overflow-hidden rounded-l border border-r-0 border-sky-100/25 bg-[#081018]/95 px-[15px] text-sm font-semibold text-white shadow-[0_18px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl transition-[width,bottom,background-color,border-color] duration-300 hover:border-sky-100/45 hover:bg-[#0b1722] sm:right-6 sm:rounded sm:border"
     :class="isAtPageTop ? 'assistant-trigger--expanded border-sky-100/35' : ''"
+    :style="triggerStyle"
     aria-haspopup="dialog"
     @click="openAssistant"
   >
@@ -503,7 +524,14 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .assistant-trigger {
+  bottom: calc(1rem + var(--assistant-footer-offset));
   width: 48px;
+}
+
+@media (min-width: 640px) {
+  .assistant-trigger {
+    bottom: calc(1.5rem + var(--assistant-footer-offset));
+  }
 }
 
 .assistant-trigger__label {

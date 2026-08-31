@@ -2,25 +2,27 @@ title: Euphoria Sports Therapy
 slug: euphoria-sports-therapy
 order: 20
 group: client
-summary: Early client website designed and built from scratch, then migrated to WordPress.
+summary: Rebuilt from scratch in 2026 using Nuxt 4, Vue 3, and TypeScript.
 image: /images/projects/euphoria-sports-therapy.webp
-imageAlt: Euphoria Sports Therapy website homepage
+imageAlt: Rebuilt Euphoria Sports Therapy website homepage
 stack:
-  - WordPress
-  - HTML
-  - CSS
+  - Nuxt 4
+  - Vue 3
+  - TypeScript
+  - Nuxt UI
+  - Tailwind CSS
 highlights:
-  - First client website
-  - Custom design and build
-  - Later WordPress migration
+  - Ground-up redesign and rebuild
+  - Responsive treatment-led experience
+  - Secure server-side contact flow
 details:
-  - This was an early client website for a local sports therapy clinic, designed and built from scratch in 2019.
-  - The project helped establish practical SEO habits and client-facing delivery experience.
-  - It was later migrated to WordPress so the client had a more flexible foundation for future updates.
-frontEnd: HTML5, jQuery, CSS3, Bootstrap
-backEnd: PHP
-database: MySQL
+  - I originally made the clinic's website in 2019. In 2026 I went back to it and rebuilt it from scratch, replacing the WordPress version with Nuxt 4, Vue 3, and TypeScript.
+  - I kept the existing copy, photography, and SEO work intact. The main changes were the new design, the move to a modern Nuxt implementation, and the addition of a contact form.
+  - Contact submissions pass through a Nuxt server route with honeypot and rate-limit checks, Cloudflare Turnstile verification, and Formspree delivery.
+frontEnd: Nuxt 4, Vue 3, TypeScript, Nuxt UI, Tailwind CSS
+backEnd: Nuxt server routes, Cloudflare Turnstile, Formspree
+database:
 links:
   - label: Live
-    href: https://www.euphoriasportstherapy.com/
+    href: https://euphoriasportstherapy.com/
     type: live
