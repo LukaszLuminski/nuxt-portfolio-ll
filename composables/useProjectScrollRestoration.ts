@@ -1,6 +1,8 @@
 import {
   calculateProjectReturnScrollTop,
+  clearPrivacyReturnPosition,
   clearProjectReturnState,
+  getPrivacyReturnScrollY,
   getProjectReturnState,
   type ProjectReturnState
 } from '~/utils/portfolioNavigation'
@@ -16,8 +18,16 @@ function getCardDocumentTop({ slug }: ProjectReturnState) {
 }
 
 export function useProjectScrollRestoration() {
-  const returnState = import.meta.client ? getProjectReturnState() : null
-  const isRestoringProjectScroll = ref(Boolean(returnState))
+  const privacyReturnScrollY = import.meta.client
+    ? getPrivacyReturnScrollY()
+    : null
+  const projectReturnState =
+    import.meta.client && privacyReturnScrollY === null
+      ? getProjectReturnState()
+      : null
+  const isRestoringProjectScroll = ref(
+    privacyReturnScrollY !== null || Boolean(projectReturnState)
+  )
 
   function restorePosition(state: ProjectReturnState) {
     const top = calculateProjectReturnScrollTop(
@@ -29,16 +39,35 @@ export function useProjectScrollRestoration() {
   }
 
   onMounted(async () => {
-    if (!returnState) {
+    if (privacyReturnScrollY === null && !projectReturnState) {
       return
     }
 
     await nextTick()
     requestAnimationFrame(() => {
-      restorePosition(returnState)
+      if (privacyReturnScrollY !== null) {
+        window.scrollTo({
+          left: 0,
+          top: Math.max(0, privacyReturnScrollY),
+          behavior: 'auto'
+        })
+      } else if (projectReturnState) {
+        restorePosition(projectReturnState)
+      }
+
       requestAnimationFrame(() => {
-        restorePosition(returnState)
-        clearProjectReturnState()
+        if (privacyReturnScrollY !== null) {
+          window.scrollTo({
+            left: 0,
+            top: Math.max(0, privacyReturnScrollY),
+            behavior: 'auto'
+          })
+          clearPrivacyReturnPosition()
+        } else if (projectReturnState) {
+          restorePosition(projectReturnState)
+          clearProjectReturnState()
+        }
+
         isRestoringProjectScroll.value = false
       })
     })

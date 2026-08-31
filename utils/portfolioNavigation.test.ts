@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   calculateProjectReturnScrollTop,
+  clearPrivacyReturnPosition,
+  getPrivacyReturnScrollY,
   getProjectReturnState,
   getTargetSection,
+  rememberPrivacyPosition,
   rememberProjectPosition,
   resolvePortfolioScroll,
   storeTargetSection
@@ -63,5 +66,31 @@ describe('portfolio navigation state', () => {
     expect(getProjectReturnState()).toBeNull()
     expect(resolvePortfolioScroll('/', null)).toBe(false)
     expect(getTargetSection()).toBe('skills')
+  })
+
+  it('restores the home offset after a privacy-page round trip', () => {
+    rememberProjectPosition('portfolio')
+    rememberPrivacyPosition()
+
+    expect(getProjectReturnState()).toBeNull()
+    expect(getPrivacyReturnScrollY()).toBe(640)
+    expect(resolvePortfolioScroll('/privacy', null)).toEqual({
+      left: 0,
+      top: 0,
+      behavior: 'auto'
+    })
+    expect(resolvePortfolioScroll('/', null)).toBe(false)
+
+    clearPrivacyReturnPosition()
+    expect(getPrivacyReturnScrollY()).toBeNull()
+  })
+
+  it('gives explicit section navigation precedence over privacy restoration', () => {
+    rememberPrivacyPosition()
+    storeTargetSection('contact')
+
+    expect(getPrivacyReturnScrollY()).toBeNull()
+    expect(resolvePortfolioScroll('/', null)).toBe(false)
+    expect(getTargetSection()).toBe('contact')
   })
 })

@@ -4,6 +4,7 @@ import BrandIcon from '~/components/icons/BrandIcon.vue'
 import SectionDivider from '~/components/portfolio/SectionDivider.vue'
 import SectionSplitLayout from '~/components/portfolio/SectionSplitLayout.vue'
 import { contactFieldConstraints } from '~/shared/contact'
+import { rememberPrivacyPosition } from '~/utils/portfolioNavigation'
 import { createContactSubmission, createInitialContactForm } from './form'
 import type { ContactContent } from './types'
 
@@ -142,6 +143,7 @@ async function submitContactForm() {
             <NuxtLink
               to="/privacy"
               class="font-medium text-[#b8d3dc] underline decoration-[#b8d3dc]/35 underline-offset-4 transition hover:text-white"
+              @click="rememberPrivacyPosition"
             >
               {{ content.privacyLinkLabel }}.
             </NuxtLink>

@@ -12,6 +12,7 @@ export interface ProjectReturnState {
 
 const storageKeys = {
   cardViewportTop: 'portfolio-card-viewport-top',
+  privacyReturnScrollY: 'portfolio-privacy-return-scroll-y',
   returnProject: 'portfolio-return-project',
   scrollY: 'portfolio-scroll-y',
   targetSection: 'portfolio-target-section'
@@ -64,6 +65,23 @@ export function clearProjectReturnState() {
   sessionStorage.removeItem(storageKeys.scrollY)
 }
 
+export function rememberPrivacyPosition() {
+  clearProjectReturnState()
+  clearTargetSection()
+  sessionStorage.setItem(
+    storageKeys.privacyReturnScrollY,
+    String(window.scrollY)
+  )
+}
+
+export function getPrivacyReturnScrollY() {
+  return readStoredNumber(storageKeys.privacyReturnScrollY)
+}
+
+export function clearPrivacyReturnPosition() {
+  sessionStorage.removeItem(storageKeys.privacyReturnScrollY)
+}
+
 export function calculateProjectReturnScrollTop(
   state: ProjectReturnState,
   cardDocumentTop: number | null
@@ -77,6 +95,7 @@ export function calculateProjectReturnScrollTop(
 
 export function storeTargetSection(sectionId: string) {
   clearProjectReturnState()
+  clearPrivacyReturnPosition()
   sessionStorage.setItem(storageKeys.targetSection, sectionId)
 }
 
@@ -95,6 +114,10 @@ export function resolvePortfolioScroll(
   const targetSection = getTargetSection()
 
   if (path === '/' && targetSection) {
+    return false
+  }
+
+  if (path === '/' && getPrivacyReturnScrollY() !== null) {
     return false
   }
 

@@ -1,11 +1,21 @@
 <script setup lang="ts">
 import { ArrowUp } from '@lucide/vue'
+import { rememberPrivacyPosition } from '~/utils/portfolioNavigation'
 
 const { name } = defineProps<{
   name: string
 }>()
 
+const route = useRoute()
 const currentYear = new Date().getFullYear()
+
+function rememberHomePositionForPrivacy() {
+  if (route.path !== '/') {
+    return
+  }
+
+  rememberPrivacyPosition()
+}
 
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -22,26 +32,26 @@ function scrollToTop() {
     />
 
     <div
-      class="container relative flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between"
+      class="container relative grid grid-cols-2 items-center gap-x-4 gap-y-3 py-4 sm:grid-cols-[auto_auto_1fr] sm:gap-y-0"
     >
-      <div
-        class="flex flex-col gap-2 text-sm leading-5 text-white/60 sm:flex-row sm:items-center sm:gap-4"
+      <p
+        class="col-span-2 whitespace-nowrap text-[clamp(0.58rem,2.85vw,0.875rem)] leading-5 tracking-[-0.01em] text-white/60 sm:col-auto sm:text-sm sm:tracking-normal"
       >
-        <p class="sm:whitespace-nowrap">
-          &copy; {{ currentYear }}. All rights reserved. Made with
-          <span class="text-red-400" aria-label="love">♥</span> by {{ name }}
-        </p>
-        <NuxtLink
-          to="/privacy"
-          class="w-fit font-medium text-[#b8d3dc] underline decoration-[#b8d3dc]/35 underline-offset-4 transition hover:text-white"
-        >
-          Privacy policy
-        </NuxtLink>
-      </div>
+        &copy; {{ currentYear }}. All rights reserved. Made with
+        <span class="text-red-400" aria-label="love">♥</span> by {{ name }}
+      </p>
+
+      <NuxtLink
+        to="/privacy"
+        class="w-fit text-sm font-medium text-[#b8d3dc] underline decoration-[#b8d3dc]/35 underline-offset-4 transition hover:text-white"
+        @click="rememberHomePositionForPrivacy"
+      >
+        Privacy policy
+      </NuxtLink>
 
       <button
         type="button"
-        class="group inline-flex w-fit items-center gap-2.5 text-sm font-medium text-white/65 transition duration-300 hover:text-white"
+        class="group inline-flex w-fit items-center gap-2.5 justify-self-end text-sm font-medium text-white/65 transition duration-300 hover:text-white"
         @click="scrollToTop"
       >
         <span
