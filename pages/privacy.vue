@@ -80,7 +80,7 @@ useHead({
                 about your information through the
                 <button
                   type="button"
-                  class="font-medium text-[#b8d3dc] underline decoration-[#b8d3dc]/35 underline-offset-4 transition hover:text-white"
+                  class="text-white/68 font-medium underline decoration-current underline-offset-4 transition hover:text-white"
                   @click="navigateToContact"
                 >
                   contact form</button

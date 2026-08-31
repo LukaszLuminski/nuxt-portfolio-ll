@@ -43,7 +43,7 @@ function scrollToTop() {
 
       <NuxtLink
         to="/privacy"
-        class="w-fit text-sm font-medium text-[#b8d3dc] underline decoration-[#b8d3dc]/35 underline-offset-4 transition hover:text-white"
+        class="w-fit text-sm font-medium text-white/65 underline decoration-white/35 underline-offset-4 transition hover:text-white"
         @click="rememberHomePositionForPrivacy"
       >
         Privacy policy
