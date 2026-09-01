@@ -1,6 +1,6 @@
 title: Body & Soul Therapy
 slug: body-soul-therapy
-order: 10
+order: 20
 group: client
 summary: Website for a local clinic, built with Nuxt.js and BootstrapVue, using Netlify functions.
 image: /images/projects/body-soul-therapy.webp
