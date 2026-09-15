@@ -122,6 +122,14 @@ export const skillsContent = {
       highlights: ['Unit tests', 'Component tests', 'Regression coverage']
     },
     {
+      title: 'Node.js',
+      group: 'delivery',
+      icon: { type: 'image', src: '/images/skills/nodejs.svg' },
+      description:
+        'Basic working knowledge, used mainly to write tests, small scripts, and development tooling that supports my frontend work.',
+      highlights: ['Basic knowledge', 'Tests and scripts', 'Development tooling']
+    },
+    {
       title: 'Git',
       group: 'delivery',
       icon: { type: 'image', src: '/images/skills/git.svg' },
