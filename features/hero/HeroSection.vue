@@ -27,7 +27,7 @@ function scrollToSection(sectionId: string) {
 
 <template>
   <section
-    class="relative min-h-[100svh] min-h-screen overflow-hidden bg-[#060708] text-white"
+    class="relative min-h-[100dvh] overflow-hidden bg-[#060708] text-white sm:min-h-screen"
   >
     <picture>
       <source
@@ -51,10 +51,10 @@ function scrollToSection(sectionId: string) {
     />
 
     <div
-      class="container relative flex min-h-[100svh] min-h-screen flex-col pt-14 sm:pt-20"
+      class="container relative flex min-h-[100dvh] flex-col pb-16 pt-14 sm:min-h-screen sm:pb-0 sm:pt-20"
     >
       <div
-        class="flex flex-1 items-center justify-center pb-20 text-center sm:pb-16 sm:pt-4"
+        class="flex flex-1 items-center justify-center py-6 text-center sm:pb-16 sm:pt-4"
       >
         <div
           class="mx-auto flex w-full min-w-0 max-w-3xl flex-col items-center"

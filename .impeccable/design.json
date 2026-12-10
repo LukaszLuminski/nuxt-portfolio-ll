@@ -1,13 +1,13 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T10:21:05.384Z",
+  "generatedAt": "2026-12-10T07:13:29.0977176Z",
   "title": "Design System: Lukasz Luminski Portfolio",
   "extensions": {
     "colorMeta": {
       "primary": {
         "role": "primary",
         "displayName": "Clear Sky Blue",
-        "canonical": "hsl(213 100% 68%)",
+        "canonical": "hsl(var(--primary))",
         "tonalRamp": [
           "oklch(15% 0.0280 255)",
           "oklch(26% 0.0720 255)",
@@ -22,7 +22,7 @@
       "secondary": {
         "role": "secondary",
         "displayName": "Warm Amber",
-        "canonical": "hsl(27 96% 61%)",
+        "canonical": "hsl(var(--secondary))",
         "tonalRamp": [
           "oklch(15% 0.0280 60)",
           "oklch(26% 0.0720 60)",
@@ -37,7 +37,7 @@
       "background": {
         "role": "neutral",
         "displayName": "Midnight Foundation",
-        "canonical": "hsl(220 38% 4%)",
+        "canonical": "hsl(var(--background))",
         "tonalRamp": [
           "oklch(15% 0.0050 255)",
           "oklch(26% 0.0130 255)",
@@ -52,7 +52,7 @@
       "foreground": {
         "role": "neutral",
         "displayName": "Soft White",
-        "canonical": "hsl(220 20% 96%)",
+        "canonical": "hsl(var(--foreground))",
         "tonalRamp": [
           "oklch(15% 0.0050 255)",
           "oklch(26% 0.0130 255)",
@@ -67,7 +67,7 @@
       "card": {
         "role": "neutral",
         "displayName": "Ink Panels",
-        "canonical": "hsl(220 28% 7%)",
+        "canonical": "hsl(var(--card))",
         "tonalRamp": [
           "oklch(15% 0.0050 255)",
           "oklch(26% 0.0130 255)",
@@ -82,7 +82,7 @@
       "muted": {
         "role": "neutral",
         "displayName": "Muted Surface",
-        "canonical": "hsl(220 19% 13%)",
+        "canonical": "hsl(var(--muted))",
         "tonalRamp": [
           "oklch(15% 0.0050 255)",
           "oklch(26% 0.0130 255)",
@@ -97,7 +97,7 @@
       "muted-foreground": {
         "role": "neutral",
         "displayName": "Quiet Grey",
-        "canonical": "hsl(220 11% 68%)",
+        "canonical": "hsl(var(--muted-foreground))",
         "tonalRamp": [
           "oklch(15% 0.0050 255)",
           "oklch(26% 0.0130 255)",
@@ -112,7 +112,7 @@
       "border": {
         "role": "neutral",
         "displayName": "Quiet Border",
-        "canonical": "hsl(220 18% 18%)",
+        "canonical": "hsl(var(--border))",
         "tonalRamp": [
           "oklch(15% 0.0050 255)",
           "oklch(26% 0.0130 255)",
