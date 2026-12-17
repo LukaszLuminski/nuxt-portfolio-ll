@@ -59,25 +59,25 @@ Copy `.env.example` to `.env` and fill in the values you need.
 | `VERCEL_ENV` | Used as a fallback signal for production indexing behavior. |
 | `OPENAI_API_KEY` | Enables the portfolio assistant API. Without it, assistant requests return a configuration error. |
 | `OPENAI_MODEL` | Model used by the portfolio assistant. |
-| `KV_REST_API_URL` | Upstash Redis REST URL for the shared voice-transcription quota. |
+| `KV_REST_API_URL` | Upstash Redis REST URL for the shared assistant quotas. |
 | `KV_REST_API_TOKEN` | Server-side Upstash Redis REST token with write access. |
 | `RESEND_API_KEY` | Enables contact form email delivery through Resend. |
 | `CONTACT_TO_EMAIL` | Recipient address for contact form submissions. |
 | `CONTACT_FROM_EMAIL` | Sender address used for contact form submissions. |
 
-### Shared transcription quota
+### Shared assistant quotas
 
 Connect one single-region Upstash Redis database to the Vercel project. Use
-the same database for deployments that share the transcription budget. Vercel
+the same database for deployments that share the assistant budget. Vercel
 adds the two `KV_REST_API_*` variables when you connect the Marketplace
-integration. Set them before deploying the transcription endpoint.
+integration. Set them before deploying the assistant endpoints.
 Use a database dedicated to the quota and store the write token as a Vercel
 Secret. The application only accepts an HTTPS Redis URL.
 
-The endpoint reserves at most 30 OpenAI transcription requests per rolling
-hour across all instances. If Redis is missing or unavailable, hosted
-deployments return HTTP 503 before calling OpenAI. Local Nuxt development
-without Redis uses the in-memory limits.
+The assistant reserves up to 60 text questions and 30 transcriptions per
+rolling hour across all instances, in separate pools. If Redis is missing or
+unavailable, hosted deployments return HTTP 503 before calling OpenAI. Local
+Nuxt development without Redis uses the in-memory limits.
 
 ## Project Structure
 

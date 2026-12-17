@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3'
+import { reserveAssistantSlot } from '../utils/assistantQuota'
 
 const requestWindowMs = 5 * 60 * 1000
 const requestLimit = 10
@@ -45,6 +46,7 @@ export default defineEventHandler(async (event) => {
     })
   }
 
+  await reserveAssistantSlot('text')
   const projects = await readBundledProjects()
 
   try {

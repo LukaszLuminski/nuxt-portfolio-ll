@@ -1,21 +1,21 @@
 import { getRequestWebStream, isError, type H3Event } from 'h3'
 import { assistantAudio, maxAssistantAudioBytes } from '~/shared/assistantAudio'
 import {
-  reserveTranscriptionSlot,
-  transcriptionRequestLimit,
-  transcriptionWindowMs
-} from '../../utils/assistantTranscriptionQuota'
+  assistantQuotaLimits,
+  assistantQuotaWindowMs,
+  reserveAssistantSlot
+} from '../../utils/assistantQuota'
 const requests: { ip: string; time: number }[] = []
 let activeRequests = 0
 
 function assertCapacity(ip: string) {
   const now = Date.now()
-  while (requests[0] && now - requests[0].time >= transcriptionWindowMs) {
+  while (requests[0] && now - requests[0].time >= assistantQuotaWindowMs) {
     requests.shift()
   }
   if (
     activeRequests >= 3 ||
-    requests.length >= transcriptionRequestLimit ||
+    requests.length >= assistantQuotaLimits.transcription ||
     requests.filter((request) => request.ip === ip).length >= 5
   ) {
     throw createError({
@@ -115,7 +115,7 @@ export default defineEventHandler(async (event) => {
   requests.push({ ip, time: Date.now() })
   activeRequests++
   try {
-    await reserveTranscriptionSlot()
+    await reserveAssistantSlot('transcription')
     const body = new FormData()
     body.set(
       'file',

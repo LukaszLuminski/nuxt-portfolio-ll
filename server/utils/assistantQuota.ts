@@ -1,5 +1,5 @@
-export const transcriptionRequestLimit = 30
-export const transcriptionWindowMs = 60 * 60 * 1000
+export const assistantQuotaWindowMs = 60 * 60 * 1000
+export const assistantQuotaLimits = { transcription: 30, text: 60 } as const
 
 const reserveSlotScript = `
 local time = redis.call('TIME')
@@ -14,7 +14,9 @@ redis.call('PEXPIRE', KEYS[1], window)
 return 1
 `
 
-export async function reserveTranscriptionSlot() {
+export async function reserveAssistantSlot(
+  kind: keyof typeof assistantQuotaLimits
+) {
   const { KV_REST_API_URL: url, KV_REST_API_TOKEN: token } = process.env
   if (!url && !token && import.meta.dev && !process.env.VERCEL) return
 
@@ -34,9 +36,9 @@ export async function reserveTranscriptionSlot() {
         'EVAL',
         reserveSlotScript,
         '1',
-        'nuxt-portfolio-ll:assistant:transcription:v1',
-        String(transcriptionWindowMs),
-        String(transcriptionRequestLimit),
+        `nuxt-portfolio-ll:assistant:${kind}:v1`,
+        String(assistantQuotaWindowMs),
+        String(assistantQuotaLimits[kind]),
         crypto.randomUUID()
       ]),
       redirect: 'error',
@@ -47,17 +49,17 @@ export async function reserveTranscriptionSlot() {
     if (result !== 0 && result !== 1) throw new Error('Invalid quota response')
     allowed = result
   } catch {
-    console.warn('Shared portfolio dictation quota is unavailable.')
+    console.warn('Shared portfolio assistant quota is unavailable:', kind)
     throw createError({
       statusCode: 503,
-      statusMessage: 'Dictation is unavailable.'
+      statusMessage: 'The portfolio assistant is unavailable.'
     })
   }
 
   if (allowed === 0) {
     throw createError({
       statusCode: 429,
-      statusMessage: 'Dictation limit reached.'
+      statusMessage: 'Assistant request limit reached.'
     })
   }
 }
