@@ -186,6 +186,8 @@ Uppercase pale-sky labels precede a one-pixel horizontal line fading from sky th
 
 A fixed edge trigger opens a dark conversation panel. It occupies the viewport on mobile and becomes a bordered, shadowed 420px panel on larger screens. User messages use white bubbles; assistant replies use pale text with a cool left rule, and errors use warm accents. The composer echoes the contact fields and white primary controls.
 
+The composer places a 40px sky-tinted microphone button beside the white send button. A square stop icon and tinted fill indicate recording. A note above the field names OpenAI as the transcription provider, then reports recording, transcription, and recovery states. The English transcript fills the editable draft for review before sending.
+
 ## Do's and Don'ts
 
 ### Do

@@ -97,6 +97,8 @@ Elevation:
 - Card hover: 0 24px 70px rgba(3,7,18,0.48)
 - Primary control glow: 0 0 24px rgba(255,255,255,0.10)
 - Assistant panel: 0 30px 100px rgba(0,0,0,0.68)
+Components:
+- Assistant composer: a sky-tinted dictation control beside the white send button, with a note about OpenAI transcription above the field.
 Don't:
 - Treat this documentation pass as permission to replace the existing identity.
 - Turn metadata chips into controls without explicit interaction requirements.

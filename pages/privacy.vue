@@ -127,12 +127,18 @@ useHead({
                 personal information in a question.
               </p>
               <p>
+                If you use voice dictation, the site sends your recording to
+                OpenAI to convert it to text. You can edit the text before
+                submitting it as a question. The site does not save the audio in
+                your conversation history.
+              </p>
+              <p>
                 Conversation history is stored in your browser's session storage
                 so it remains available while you use the site. It is removed
                 when you reset the conversation or end the browser session. Your
-                IP address is also used briefly in server memory to enforce a
-                five-minute request limit. This information is needed to provide
-                the assistant and protect it from misuse.
+                IP address is also used in server memory to enforce request
+                limits for questions and dictation. This information is needed
+                to provide the assistant and protect it from misuse.
               </p>
             </div>
           </section>
@@ -145,10 +151,11 @@ useHead({
               <p>
                 Information is shared only with providers needed to operate the
                 website: the hosting and infrastructure provider, Resend for
-                contact-form delivery, and OpenAI for assistant responses. These
-                providers may handle information in other countries. When data
-                protection law requires it, approved transfer arrangements or
-                contracts are used to protect that information.
+                contact-form delivery, and OpenAI for assistant responses and
+                voice transcription. These providers may handle information in
+                other countries. When data protection law requires it, approved
+                transfer arrangements or contracts are used to protect that
+                information.
               </p>
               <p>
                 Information may also be disclosed where required by law or when

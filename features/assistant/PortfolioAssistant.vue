@@ -4,9 +4,11 @@ import {
   Download,
   LoaderCircle,
   MessageCircle,
+  Mic,
   RotateCcw,
   Send,
   Sparkles,
+  Square,
   X
 } from '@lucide/vue'
 import {
@@ -20,6 +22,7 @@ import {
   storeTargetSection
 } from '~/utils/portfolioNavigation'
 import { scrollToSectionWhenAvailable } from '~/utils/sectionNavigation'
+import { useDictation } from './useDictation'
 
 interface ChatMessage {
   id: string
@@ -50,6 +53,22 @@ const input = ref<HTMLTextAreaElement>()
 const messageList = ref<HTMLElement>()
 let messageSequence = 0
 let footerElement: HTMLElement | null = null
+
+const {
+  busy: dictating,
+  cancel: cancelDictation,
+  label: dictationLabel,
+  notice: dictationNotice,
+  state: dictationState,
+  supported: supportsDictation,
+  toggle: toggleDictation
+} = useDictation((text) => {
+  draft.value = [draft.value.trimEnd(), text]
+    .filter(Boolean)
+    .join(' ')
+    .slice(0, assistantConstraints.message.max)
+  nextTick(() => focusComposer(true))
+})
 
 const triggerStyle = computed(() => ({
   '--assistant-footer-offset': `${footerOffset.value}px`
@@ -143,6 +162,7 @@ async function openAssistant() {
 }
 
 async function closeAssistant() {
+  cancelDictation()
   isOpen.value = false
   document.body.style.overflow = ''
   await nextTick()
@@ -154,6 +174,7 @@ function isDownloadSource({ href }: AssistantSource) {
 }
 
 async function navigateToSource({ href }: AssistantSource) {
+  cancelDictation()
   isOpen.value = false
   document.body.style.overflow = ''
   const sectionId = href.split('#')[1]
@@ -178,6 +199,7 @@ async function navigateToSource({ href }: AssistantSource) {
 }
 
 function resetConversation() {
+  cancelDictation()
   messages.value = []
   draft.value = ''
   sessionStorage.removeItem(sessionKey)
@@ -207,10 +229,16 @@ async function sendMessage(question = draft.value) {
   const message = question.trim()
   const { min, max } = assistantConstraints.message
 
-  if (isSending.value || message.length < min || message.length > max) {
+  if (
+    isSending.value ||
+    dictating.value ||
+    message.length < min ||
+    message.length > max
+  ) {
     return
   }
 
+  cancelDictation()
   const history = conversationHistory()
   messages.value.push({
     id: createMessageId(),
@@ -421,6 +449,7 @@ onBeforeUnmount(() => {
               :key="question"
               type="button"
               class="text-white/72 rounded border border-white/10 bg-white/[0.035] px-3 py-2.5 text-left text-sm leading-5 transition hover:border-sky-100/25 hover:bg-sky-100/[0.055] hover:text-white"
+              :disabled="dictating"
               @click="sendMessage(question)"
             >
               {{ question }}
@@ -489,6 +518,18 @@ onBeforeUnmount(() => {
           class="shrink-0 border-t border-white/10 bg-[#090d13] p-3"
           @submit.prevent="sendMessage()"
         >
+          <p
+            role="status"
+            class="px-2 text-xs leading-5 text-sky-100/80"
+            :class="{ 'mb-2': supportsDictation }"
+          >
+            {{
+              dictationNotice ||
+              (supportsDictation
+                ? 'Voice recordings are sent to OpenAI for transcription.'
+                : '')
+            }}
+          </p>
           <div
             class="border-white/12 flex items-end gap-2 rounded border bg-[#05070b] p-2 transition focus-within:border-sky-200/35 focus-within:ring-2 focus-within:ring-sky-300/10"
           >
@@ -497,18 +538,40 @@ onBeforeUnmount(() => {
               v-model="draft"
               rows="1"
               :maxlength="assistantConstraints.message.max"
-              class="max-h-28 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-base leading-6 text-white outline-none placeholder:text-white/30"
+              class="max-h-28 min-h-10 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-base leading-6 text-white outline-none placeholder:text-white/30"
               placeholder="Ask a question..."
               aria-label="Question for the portfolio assistant"
               :disabled="isSending"
               @keydown.enter.exact.prevent="sendMessage()"
             />
             <button
+              v-if="supportsDictation"
+              type="button"
+              class="inline-flex size-10 shrink-0 items-center justify-center rounded text-sky-100/75 transition hover:bg-sky-100/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-200 disabled:opacity-35"
+              :class="{
+                'bg-sky-100/15 text-sky-100': dictationState === 'listening'
+              }"
+              :aria-label="dictationLabel"
+              :title="dictationLabel"
+              :disabled="
+                isSending || (dictating && dictationState !== 'listening')
+              "
+              @click="toggleDictation"
+            >
+              <Square
+                v-if="dictationState === 'listening'"
+                class="size-4"
+                aria-hidden="true"
+              />
+              <Mic v-else class="size-4" aria-hidden="true" />
+            </button>
+            <button
               type="submit"
               class="inline-flex size-10 shrink-0 items-center justify-center rounded bg-white text-slate-950 transition hover:bg-sky-50 disabled:cursor-not-allowed disabled:opacity-35"
               aria-label="Send question"
               :disabled="
                 isSending ||
+                dictating ||
                 draft.trim().length < assistantConstraints.message.min
               "
             >

@@ -290,6 +290,11 @@
   },
   "components": [
     {
+      "name": "Assistant Dictation Button",
+      "kind": "button",
+      "description": "A 40px sky-tinted microphone control beside the white send button. It uses a square stop icon and tinted fill while recording. A note names OpenAI as the transcription provider and reports progress. The transcript stays in the editable draft for review."
+    },
+    {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
