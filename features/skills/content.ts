@@ -4,10 +4,11 @@ export const skillsContent = {
   eyebrow: 'Expertise',
   title: 'What I work with',
   intro:
-    'My work centres on the Vue ecosystem, supported by strong web fundamentals, typed development, component documentation, state management, focused testing, and pragmatic AI-assisted workflows.',
+    'I specialise in Vue and Nuxt and have shipped client work with React and Next.js. Across both ecosystems, I focus on typed development, reusable components, and testing.',
   groups: {
     foundations: 'Frontend foundations',
     ecosystem: 'Vue ecosystem',
+    react: 'React ecosystem',
     ai: 'AI-assisted workflow',
     quality: 'Component quality',
     delivery: 'Delivery habits'
@@ -82,6 +83,22 @@ export const skillsContent = {
       highlights: ['Typed stores', 'Shared state', 'Composable patterns']
     },
     {
+      title: 'React',
+      group: 'react',
+      icon: { type: 'image', src: '/images/skills/react.svg' },
+      description:
+        'Reusable React components for the Body & Soul Therapy rebuild, with client-side interaction for navigation, forms, and carousels.',
+      highlights: ['React 19', 'Component composition', 'Interactive UI']
+    },
+    {
+      title: 'Next.js',
+      group: 'react',
+      icon: { type: 'image', src: '/images/skills/next.svg' },
+      description:
+        'App Router, React Server Components, metadata, and a contact route handler for the Body & Soul Therapy website.',
+      highlights: ['App Router', 'Server Components', 'Route Handlers']
+    },
+    {
       title: 'Claude Code',
       group: 'ai',
       icon: { type: 'image', src: '/images/skills/claude.svg' },
@@ -127,7 +144,11 @@ export const skillsContent = {
       icon: { type: 'image', src: '/images/skills/nodejs.svg' },
       description:
         'Basic working knowledge, used mainly to write tests, small scripts, and development tooling that supports my frontend work.',
-      highlights: ['Basic knowledge', 'Tests and scripts', 'Development tooling']
+      highlights: [
+        'Basic knowledge',
+        'Tests and scripts',
+        'Development tooling'
+      ]
     },
     {
       title: 'Git',

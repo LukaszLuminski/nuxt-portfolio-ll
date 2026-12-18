@@ -154,7 +154,7 @@ Project and skill cards use a pointer-positioned cool spotlight. Most component 
 
 ## Shapes
 
-Most cards, buttons, inputs, and tags use the small default corner radius. Fine one-pixel borders define their silhouettes. Fully rounded corners are reserved for controls such as the mobile menu button. Project thumbnails use a 16:10 frame; the portrait uses 2:3. Broad pill shapes are not the recurring container language.
+Most cards, buttons, inputs, and tags use the small default corner radius. Fine one-pixel borders define their silhouettes. Fully rounded corners are reserved for controls such as the mobile menu button. Project thumbnails use a 16:10 frame. Capture new homepage thumbnails at 16:10 to preserve the full header, and hide browser scrollbars and dismiss temporary overlays before capture. The portrait uses 2:3. Broad pill shapes are not the recurring container language.
 
 ## Components
 

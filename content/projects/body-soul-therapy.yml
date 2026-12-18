@@ -2,24 +2,24 @@ title: Body & Soul Therapy
 slug: body-soul-therapy
 order: 20
 group: client
-summary: Website for a local clinic, built with Nuxt.js and BootstrapVue, using Netlify functions.
-image: /images/projects/body-soul-therapy.webp
-imageAlt: Body & Soul Therapy website homepage
+summary: Rebuilt the clinic website from scratch with Next.js, React, TypeScript, and Tailwind CSS.
+image: /images/projects/body-soul-therapy-rebuild.webp
+imageAlt: Rebuilt Body & Soul Therapy homepage with a sunlit room and treatment booking links
 stack:
-  - Nuxt.js
-  - BootstrapVue
-  - Netlify Functions
+  - Next.js 16
+  - React 19
+  - TypeScript
+  - Tailwind CSS 4
 highlights:
-  - Local clinic website
-  - Serverless contact form
-  - Mailchimp integration
+  - Full redesign and rebuild
+  - Responsive WebP image delivery
+  - Server-validated contact form
 details:
-  - The website was deployed with Netlify and uses Netlify functions for integrations such as Mailchimp and the contact form.
-  - It represents a practical client build with a clear service business goal and lightweight serverless integrations.
-  - The project can later be revisited with a CMS and a more modern Nuxt implementation.
-frontEnd: Nuxt.js, BootstrapVue, SCSS
-backEnd: Netlify Functions
-database:
+  - I rebuilt the clinic website from scratch, replacing the original Nuxt 2 application with the Next.js App Router, React Server Components, and strict TypeScript.
+  - I migrated the clinic's content into structured data, preserved existing treatment URLs and redirects, and built a responsive interface for browsing treatments, checking prices, and booking appointments.
+  - A script prepares WebP images in multiple widths before the Next.js build, so browsers can choose a size that fits their screen. The contact form validates submissions in a Next.js route handler, verifies Cloudflare Turnstile, and delivers enquiries through Formspree.
+frontEnd: Next.js 16, React 19, TypeScript, Tailwind CSS 4
+backEnd: Next.js Route Handlers, Cloudflare Turnstile, Formspree
 links:
   - label: Live
     href: https://bodyandsoultherapypeterborough.com/

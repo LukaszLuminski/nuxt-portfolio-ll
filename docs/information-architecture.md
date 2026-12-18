@@ -16,7 +16,7 @@ The site positions an experienced frontend developer who specialises in Vue and 
    - Each project includes its purpose, stack, implementation details, and relevant links.
 
 3. Frontend Skills
-   - HTML, CSS, JavaScript, TypeScript, Vue, Nuxt, Pinia, Storybook, Vitest, and Git.
+   - HTML, CSS, JavaScript, and TypeScript foundations, followed by dedicated Vue and React ecosystem groups. The React and Next.js cards cite the Body & Soul Therapy rebuild.
    - Skills are grounded in professional experience and demonstrated project work.
 
 4. Frontend Practice

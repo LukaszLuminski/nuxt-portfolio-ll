@@ -3,6 +3,7 @@ export type SkillIcon = { type: 'image'; src: string; displaySize?: 'large' }
 export type SkillGroup =
   | 'foundations'
   | 'ecosystem'
+  | 'react'
   | 'ai'
   | 'quality'
   | 'delivery'
